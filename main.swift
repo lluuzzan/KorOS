@@ -1,6 +1,6 @@
 import Foundation
 
-print("KorOS v0.0.3")
+print("KorOS v0.0.3 Updated")
 
 print("Please, enter your Name:")
 
@@ -11,6 +11,10 @@ print("User: \(userName)")
 print("Login completed successfully")
 
 var isRunning = true
+
+func printError() {
+    print("Unknown command!")
+}
 
 func mainMenu() {
     print("1. Applications")
@@ -24,7 +28,7 @@ mainMenu()
 
 print("Choose an action:")
 
-var menuArray = [
+var mainMenuArray = [
     "Applications", 
     "Games",
     "Settings", 
@@ -51,7 +55,7 @@ var inSettings = [
 ]
 
 func numberHasChosen() -> Int {
-    if var choice = Int(readLine()!) {
+    if let choice = Int(readLine()!) {
     return choice
     }
 
@@ -69,12 +73,12 @@ func showApp() -> Int {
     
     if let choice = Int(readLine()!) {
         while choice == 4 {
-            return 
+            return choice
         }
     }
-}
 
-let resultApp = showApp()
+    return 0
+}
 
 func calculator() {
     print("Calculator opened")
@@ -88,6 +92,9 @@ func passwordGen() {
     print("Password Generator opened")
 }
 
+
+let resultApp = showApp()
+
 func showGames() -> Int {
     print("Games")
     print("1. Guess The Number")
@@ -97,12 +104,12 @@ func showGames() -> Int {
 
     if let choice = Int(readLine()!) {
         while choice == 4 {
-            return 
+            return choice
         }
     }
-}
 
-let resultGames = showGames()
+    return 0
+}
 
 func guessTheNum() {
     print("Guess The Number opened")
@@ -116,6 +123,8 @@ func rockPaperScissors() {
     print("Rock Paper Scissors opened")
 }
 
+let resultGames = showGames()
+
 func showSettings() -> Int {
     print("Settings")
     print("1. Change Username")
@@ -125,12 +134,12 @@ func showSettings() -> Int {
 
     if let choice = Int(readLine()!) {
         while choice == 4 {
-            return 
+            return choice
         }
     }
-}
 
-let resultSettings = showSettings()
+    return 0
+}
 
 func changeUser() {
     print("Enter new name:")
@@ -160,23 +169,53 @@ func changeTheme() {
 }
 
 func resetDataButton() {
-    print("Data was reset")
+    print("Are you sure?")
+    print("1. Yes / 2. No")
+
+    let resetDataArray = [
+        "Yes",
+        "No"
+    ]
+    
+    let index = Int(readLine()!)
+    
+    if resetDataArray[index] = "Yes" {
+        print("The data was reset")
+    } else {
+        print("You have moved to the main menu")
+    }
 }
+
+let resultSettings = showSettings()
 
 func showInfo() {
     let developerName = String(readLine()!) 
 
     print("KorOS")
-    print("Version: 0.0.3")
+    print("Version: 0.0.3 Updated")
     print("Developer: \(developerName)")
     print("Number Of Games: \(inGames.count)")
     print("Number Of Applications: \(inApp.count)")
 }
 
 func activateShutdownButton() {
-    print("System Shutdown...")
+    print("Are you sure?")
+    print("1. Yes / 2. No")
 
-    isRunning = false
+    let shutdownArray = [
+        "Yes",
+        "No"
+    ]
+    
+    let index = Int(readLine()!)
+    
+    if shutdownArray[index] = "Yes" {
+        print("System Shutdown...")
+
+        isRunning = false
+    } else {
+        print("You have moved to the main menu")
+    }
 }
 
 while isRunning {
@@ -198,11 +237,11 @@ while isRunning {
         passwordGen()
 
         default:
-        print("Unknown command!") 
+        printError()
     }
     case 2:
     showGames()
-
+    
     switch resultGames {
         case 1:
         guessTheNum()
@@ -212,7 +251,7 @@ while isRunning {
         rockPaperScissors()
 
         default:
-        print("Unknown command!")
+        printError()
     }
     case 3:
     showSettings()
@@ -224,6 +263,9 @@ while isRunning {
         changeTheme()
         case 3: 
         resetDataButton()
+        
+        default: 
+        printError()
     }
     case 4: 
     showInfo()
@@ -231,6 +273,6 @@ while isRunning {
     activateShutdownButton()
 
     default:
-    print("Unknown command!")
+    printError()
     }
 }
