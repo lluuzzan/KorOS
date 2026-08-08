@@ -2,11 +2,36 @@ import Foundation
 
 var isRunning = true
 
-print("openOS v0.0.4")
+print("openOS v0.0.4 Updated")
 
 print("Please, enter your Name:")
 
-var userName = String(readLine()!) 
+struct User {
+    var name: String
+    var theme: Int
+
+    init(name: String, theme: Int) {
+        self.name = name
+        self.theme = theme
+    }
+
+    mutating func changeName(_ name: String) -> String {
+        print("Enter new name:")
+        self.name = readLine()!
+
+        return name
+    }
+
+    mutating func changeTheme(_ theme: Int) -> Int {
+        print("Enter new index:")
+        self.theme = readLine()!
+
+        return theme
+    }
+}
+
+var user = User(name: changeName(), theme: changeTheme())
+let userName = String(readLine()!)
 
 print("User: \(userName)")
 
@@ -22,19 +47,19 @@ func mainMenu() {
     print("3. Settings")
     print("4. Information")
     print("5. Shutdown")
-}
 
-mainMenu()
-
-print("Choose an action:")
-
-var mainMenuArray = [
+    var mainMenuArray = [
     "Applications", 
     "Games",
     "Settings", 
     "Information",
     "Shutdown"
-]
+    ]
+}
+
+mainMenu()
+
+print("Choose an action:")
 
 func numberHasChosen() -> Int {
     if let choice = Int(readLine()!) {
@@ -71,13 +96,13 @@ func showApp() -> Int {
 func calculator() {
     print("Calculator opened")
 
-    whileIsRunning()
+    return
 }
 
 func notes() {
     print("Notes opened")
 
-    whileIsRunning()
+    return
 }
 
 func passwordGen() {
@@ -100,26 +125,28 @@ func passwordGen() {
 
         var randomNumber: Int? = nil
 
-        if index == 1 {
+        switch index {
+            case 1:
             randomNumber = Int.random(in: 1000...9999)
             print(randomNumber)
-        } else if index == 2 {
+            case 2:
             randomNumber = Int.random(in: 10000...99999)
             print(randomNumber)
-        } else if index == 3 {
+            case 3:
             randomNumber = Int.random(in: 100000...999999)
             print(randomNumber)
-        } else if index == 4 {
+            case 4:
             randomNumber = Int.random(in: 1000000...9999999)
             print(randomNumber)
-        } else if index == 5 {
+            case 5:
             randomNumber = Int.random(in: 10000000...99999999)
             print(randomNumber)
-        } else if index == 6 {
+            case 6:
             passwordIsTrue = false
         
-            whileIsRunning()
-        } else {
+            return
+
+            default:
             printError()
         }
     }
@@ -170,7 +197,7 @@ func guessTheNum() {
             continue
         }
 
-        if userNumber >= 1 && <= 10 {
+        if userNumber >= 1 && userNumber <= 10 {
             if userNumber == randomNumber {
                 print("You have guessed the number!")
 
@@ -180,12 +207,12 @@ func guessTheNum() {
             } else {
                 print("Oops! Try again")
             }
-        } else if userNumber (!>= 1 && !<= 10) && != 20 {
+        } else if (userNumber < 1 && userNumber > 10) && userNumber != 20 {
             printError()
         } else if userNumber == 20 {
             guessTheNumIsTrue = false
 
-            whileIsRunning()
+            return
         }
     }
 }
@@ -201,29 +228,34 @@ func dice() {
        print("2. D12 (1-12)")
        print("3. D20 (1-20)")
        print("4. Exit")
-    
-    guard let numberType = Int(readLine()!) else {
+
+        guard let numberType = Int(readLine()!) else {
            printError()
            continue
         }
 
-        if numberType == 1 {
+        switch numberType {
+            case 1:
             let diceRandom = Int.random(in: 1...6)
             print("Rolling...")
             print("You rolled: \(diceRandom)")
-        } else if numberType == 2 {
+            
+            case 2: 
             let diceRandom = Int.random(in: 1...12)
             print("Rolling...")
             print("You rolled: \(diceRandom)")
-        } else if numberType == 3 {
+            
+            case 3:
             let diceRandom = Int.random(in: 1...20)
             print("Rolling...")
             print("You rolled: \(diceRandom)")
-        } else if numberType == 4 {
+
+            case 4: 
             diceIstrue = false
 
-            whileIsRunning()
-        } else {
+            return
+
+            default:
             printError()
         }
     }
@@ -287,7 +319,7 @@ func rockPaperScissors() {
         } else if userNum == 4 {
             rockPaperIsTrue = false
 
-            whileIsRunning()
+            return
         } else {
             printError()
         }
@@ -319,13 +351,11 @@ func showSettings() -> Int {
 }
 
 func changeUser() {
-    print("Enter new name:")
-
-    userName = String(readLine()!)
+    user.changeName()
 
     print("Name was changed")
 
-    whileIsRunning()
+    return
 }
 
 func changeTheme() {
@@ -342,11 +372,11 @@ func changeTheme() {
     print("3. Racing")
     print("4. Quiet")
 
-    let index = Int(readLine()!)
+    user.changeTheme()
 
-    print("Theme was changed on: \(themes[index - 1])")
+    print("Theme was changed on: \(themes[user.changeTheme - 1])")
 
-    whileIsRunning()
+    return
 }
 
 func resetDataButton() {
@@ -365,22 +395,20 @@ func resetDataButton() {
     } else {
         print("You have moved to the main menu")
 
-        whileIsRunning()
+        return
     }
 }
 
 let resultSettings = showSettings()
 
 func showInfo() {
-    let developerName = String(readLine()!) 
-
     print("openOS")
-    print("Version: 0.0.4")
-    print("Developer: \(developerName)")
+    print("Version: 0.0.4 Updated")
+    print("Developer: Vyacheslav Luzan")
     print("Number Of Games: \(inGames.count)")
     print("Number Of Applications: \(inApp.count)")
 
-    whileIsRunning()
+    return
 }
 
 func activateShutdownButton() {
@@ -396,25 +424,24 @@ func activateShutdownButton() {
     
     if shutdownArray[index - 1] = "Yes" {
         print("System Shutdown...")
-        
+
         isRunning = false
     } else {
         print("You have moved to the main menu")
 
-        whileIsRunning()
+        return
     }
 }
 
-func whileIsRunning() {
-    while isRunning {
-        mainMenu()
-        print("Choose an action:")
+while isRunning {
+    mainMenu()
+    print("Choose an action:")
 
-        let result = numberHasChosen()
+    let result = numberHasChosen()
     
-        switch result {
-            case 1:
-            showApp()
+    switch result {
+        case 1:
+        showApp()
     
         switch resultApp {
             case 1:
@@ -427,8 +454,8 @@ func whileIsRunning() {
             default:
             printError()
         }
-            case 2:
-            showGames()
+        case 2:
+        showGames()
 
         switch resultGames {
             case 1:
@@ -441,8 +468,8 @@ func whileIsRunning() {
             default:
             printError()
         }
-            case 3:
-            showSettings()
+        case 3:
+        showSettings()
 
         switch resultSettings {
             case 1:
@@ -455,15 +482,12 @@ func whileIsRunning() {
             default: 
             printError()
         }
-            case 4: 
-            showInfo()
-            case 5:
-            activateShutdownButton()
+        case 4: 
+        showInfo()
+        case 5:
+        activateShutdownButton()
 
-            default:
-            printError()
-        }
+        default:
+        printError()
     }
 }
-
-whileIsRunning()
