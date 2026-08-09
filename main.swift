@@ -2,38 +2,77 @@ import Foundation
 
 var isRunning = true
 
-print("openOS v0.0.4 Updated")
+//MARK: openOS structure
+struct OpenOS {
+    static let version = "0.0.4 Updated (v2)"
+    static let developer = "Vyacheslav Luzan"
+
+    static func versionOS() {
+        print("openOS v\(version)")
+    }
+
+    static func developerOS() {
+        print("Developer: \(developer)")
+    }
+
+    static func showInfo() {
+        OpenOS.versionOS()
+        OpenOS.developerOS()
+        print("Number Of Applications: \(applications.count)")
+        print("Number Of Games: \(games.count)")
+
+        return
+    }
+}
+
+OpenOS.versionOS()
+OpenOS.developerOS()
 
 print("Please, enter your Name:")
 
+//MARK: user structure
 struct User {
     var name: String
-    var theme: Int
+    static var theme: Int
 
     init(name: String, theme: Int) {
         self.name = name
-        self.theme = theme
+        self.theme = 0
     }
 
-    mutating func changeName(_ name: String) -> String {
+    mutating func changeName() -> String {
         print("Enter new name:")
         self.name = readLine()!
+
+        print("Name was changed")
 
         return name
     }
 
-    mutating func changeTheme(_ theme: Int) -> Int {
-        print("Enter new index:")
-        self.theme = readLine()!
+    static func changeTheme() {
+        print("Themes")
+        print("1. Default")
+        print("2. Fresh")
+        print("3. Racing")
+        print("4. Quiet")
 
-        return theme
+        var themes = ["Default", "Fresh", "Racing", "Quiet"]
+
+        print("Enter new index:")
+        User.theme = readLine()!
+
+        print("Theme was changed on: \(themes[User.theme - 1])")
+
+        return
     }
 }
 
-var user = User(name: changeName(), theme: changeTheme())
 let userName = String(readLine()!)
+let themeDefault = "Default"
+var user = User(name: userName)
 
 print("User: \(userName)")
+print("Theme: \(themeDefault)")
 
 print("Login completed successfully")
 
@@ -41,20 +80,13 @@ func printError() {
     print("Unknown command!")
 }
 
+//MARK: main menu
 func mainMenu() {
     print("1. Applications")
     print("2. Games")
     print("3. Settings")
     print("4. Information")
     print("5. Shutdown")
-
-    var mainMenuArray = [
-    "Applications", 
-    "Games",
-    "Settings", 
-    "Information",
-    "Shutdown"
-    ]
 }
 
 mainMenu()
@@ -71,18 +103,13 @@ func numberHasChosen() -> Int {
 
 let result = numberHasChosen()
 
+//MARK: main menu applications
 func showApp() -> Int {
     print("Applications")
     print("1. Calculator")
     print("2. Notes")
     print("3. Password Generator")
     print("4. Back")
-
-    var inApp = [
-    "Calculator",
-    "Notes",
-    "Password Generator",
-    ]
     
     if let choice = Int(readLine()!) {
         while choice == 4 {
@@ -92,6 +119,8 @@ func showApp() -> Int {
 
     return 0
 }
+
+var applications = ["Calculator", "Notes", "Password Generator"]
 
 func calculator() {
     print("Calculator opened")
@@ -155,18 +184,13 @@ func passwordGen() {
 
 let resultApp = showApp()
 
+//MARK: main menu games
 func showGames() -> Int {
     print("Games")
     print("1. Guess The Number")
     print("2. Dice")
     print("3. Rock Paper Scissors")
     print("4. Back")
-
-    var inGames = [
-    "Guess The Number",
-    "Dice",
-    "Rock Paper Scissors",
-    ]
 
     if let choice = Int(readLine()!) {
         while choice == 4 {
@@ -176,6 +200,8 @@ func showGames() -> Int {
 
     return 0
 }
+
+var games = ["Guess The Number", "Dice", "Rock Paper Scissors"]
 
 func guessTheNum() {
     print("Guess The Number opened")
@@ -239,17 +265,14 @@ func dice() {
             let diceRandom = Int.random(in: 1...6)
             print("Rolling...")
             print("You rolled: \(diceRandom)")
-            
             case 2: 
             let diceRandom = Int.random(in: 1...12)
             print("Rolling...")
             print("You rolled: \(diceRandom)")
-            
             case 3:
             let diceRandom = Int.random(in: 1...20)
             print("Rolling...")
             print("You rolled: \(diceRandom)")
-
             case 4: 
             diceIstrue = false
 
@@ -275,11 +298,7 @@ func rockPaperScissors() {
         print("3. Scissors")
         print("4. Exit")
 
-        var rockPaperScissors = [
-            "Rock", 
-            "Paper",
-            "Scissors"
-        ]
+        var rockPaperScissors = ["Rock", "Paper", "Scisssors"]
 
         let aiItem = Int.random(in: 1...3)
 
@@ -294,25 +313,25 @@ func rockPaperScissors() {
         let aiNum = aiItem
         let userNum = itemNumber
 
-        let tuple = (aiNum, userNum)
+        let choice = (aiNum, userNum)
         
-        if tuple == (1, 2) {
+        if choice == (1, 2) {
             print("You win!")
 
             wins += 1
-        } else if tuple == (1, 3) {
+        } else if choice == (1, 3) {
             print("You lost...")
-        } else if tuple == (2, 1) {
+        } else if choice == (2, 1) {
             print("You lost...")
-        } else if tuple == (2, 3) {
+        } else if choice == (2, 3) {
             print("You win!")
 
             wins += 1
-        } else if tuple == (3, 1) {
+        } else if choice == (3, 1) {
             print("You win!")
 
             wins += 1
-        } else if tuple == (3, 2) {
+        } else if choice == (3, 2) {
             print("You lost...")
         } else if aiNum == userNum {
             print("Draw")
@@ -328,18 +347,13 @@ func rockPaperScissors() {
 
 let resultGames = showGames()
 
+//MARK: main menu settings
 func showSettings() -> Int {
     print("Settings")
     print("1. Change Username")
     print("2. Change Theme")
     print("3. Reset Data")
     print("4. Back")
-
-    var inSettings = [
-    "Change Username", 
-    "Change Theme",
-    "Reset Data",
-    ]
 
     if let choice = Int(readLine()!) {
         while choice == 4 {
@@ -350,89 +364,50 @@ func showSettings() -> Int {
     return 0
 }
 
-func changeUser() {
-    user.changeName()
-
-    print("Name was changed")
-
-    return
-}
-
-func changeTheme() {
-    let themes = [
-        "Standart",
-        "Fresh",
-        "Racing",
-        "Quiet"
-    ]
-
-    print("Themes")
-    print("1. Standart")
-    print("2. Fresh")
-    print("3. Racing")
-    print("4. Quiet")
-
-    user.changeTheme()
-
-    print("Theme was changed on: \(themes[user.changeTheme - 1])")
-
-    return
-}
-
 func resetDataButton() {
     print("Are you sure?")
     print("1. Yes / 2. No")
 
-    let resetDataArray = [
-        "Yes",
-        "No"
-    ]
+    let resetDataArray = [true, false]
     
     let index = Int(readLine()!)
     
-    if resetDataArray[index - 1] = "Yes" {
+    if resetDataArray[index - 1] = true {
         print("The data was reset")
-    } else {
+    } else if resetDataArray[index - 1] = false {
         print("You have moved to the main menu")
 
         return
+    } else {
+        printError()
     }
 }
 
 let resultSettings = showSettings()
 
-func showInfo() {
-    print("openOS")
-    print("Version: 0.0.4 Updated")
-    print("Developer: Vyacheslav Luzan")
-    print("Number Of Games: \(inGames.count)")
-    print("Number Of Applications: \(inApp.count)")
-
-    return
-}
-
+//MARK: main menu shutdown button
 func activateShutdownButton() {
     print("Are you sure?")
     print("1. Yes / 2. No")
 
-    let shutdownArray = [
-        "Yes",
-        "No"
-    ]
+    let shutdownArray = [true, false]
     
     let index = Int(readLine()!)
     
-    if shutdownArray[index - 1] = "Yes" {
+    if shutdownArray[index - 1] = true {
         print("System Shutdown...")
 
         isRunning = false
-    } else {
+    } else if shutdownArray[index - 1] = false {
         print("You have moved to the main menu")
 
         return
+    } else {
+        printError()
     }
 }
 
+//MARK: main menu loop
 while isRunning {
     mainMenu()
     print("Choose an action:")
@@ -473,9 +448,9 @@ while isRunning {
 
         switch resultSettings {
             case 1:
-            changeUser()
+            user.changeName()
             case 2:
-            changeTheme()
+            User.changeTheme()
             case 3: 
             resetDataButton()
         
@@ -483,7 +458,7 @@ while isRunning {
             printError()
         }
         case 4: 
-        showInfo()
+        OpenOS.showInfo()
         case 5:
         activateShutdownButton()
 
