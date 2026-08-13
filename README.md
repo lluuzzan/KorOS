@@ -13,9 +13,9 @@ different programming concepts.
 
 ## Current Version
 
-**0.0.4 Updated (v2)**
+**0.0.5**
 
-This version mainly focuses on code restructuring, bug fixes
+This version mainly focuses on new features, code restructuring, bug fixes
 and improvements to the existing system.
 
 ## Features
