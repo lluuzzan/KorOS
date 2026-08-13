@@ -4,20 +4,15 @@ var isRunning = true
 
 //MARK: openOS structure
 struct OpenOS {
-    static let version = "0.0.4 Updated (v2)"
+    static let version = "0.0.5"
     static let developer = "Vyacheslav Luzan"
 
-    static func versionOS() {
-        print("openOS v\(version)")
-    }
-
-    static func developerOS() {
-        print("Developer: \(developer)")
+    static var systemInfo: String { 
+        "openOS v\(version) - Developer: \(developer)"
     }
 
     static func showInfo() {
-        OpenOS.versionOS()
-        OpenOS.developerOS()
+        OpenOS.systemInfo
         print("Number Of Applications: \(applications.count)")
         print("Number Of Games: \(games.count)")
 
@@ -25,17 +20,16 @@ struct OpenOS {
     }
 }
 
-OpenOS.versionOS()
-OpenOS.developerOS()
+OpenOS.systemInfo
 
 print("Please, enter your Name:")
 
 //MARK: user structure
 struct User {
     var name: String
-    static var theme: Int
+    var theme: Int
 
-    init(name: String, theme: Int) {
+    init(name: String) {
         self.name = name
         self.theme = 0
     }
@@ -93,45 +87,149 @@ mainMenu()
 
 print("Choose an action:")
 
-func numberHasChosen() -> Int {
-    if let choice = Int(readLine()!) {
-    return choice
+func numberHasChosen() -> Int { 
+    guard let input = readLine(),
+    let choice = Int(input) else {
+        printError()
+        return 0
     }
 
-    return 0
+    return choice
 }
 
 let result = numberHasChosen()
 
 //MARK: main menu applications
-func showApp() -> Int {
+func showApp() -> Int { 
     print("Applications")
     print("1. Calculator")
     print("2. Notes")
     print("3. Password Generator")
     print("4. Back")
     
-    if let choice = Int(readLine()!) {
-        while choice == 4 {
-            return choice
-        }
+    guard let input = readLine(),
+    let choice = Int(input) else {
+        printError()
+        return 0
     }
 
-    return 0
+    return choice
 }
 
 var applications = ["Calculator", "Notes", "Password Generator"]
 
-func calculator() {
+func calculator() { 
     print("Calculator opened")
 
-    return
+    var calculatorIsTrue = true
+
+    struct Calculator {
+        var firstNumber: Double
+        var secondNumber: Double
+
+        var sum: Double {
+            firstNumber + secondNumber
+        }
+        var sub: Double {
+            firstNumber - secondNumber
+        }
+        var mul: Double {
+            firstNumber * secondNumber
+        }
+        var div: Double {
+            firstNumber / secondNumber
+        }
+    }
+
+    while calculatorIsTrue {
+        print("Do you want to exit?")
+        print("1. Yes")
+        print("2. No")
+
+        guard let input = readLine(),
+        let exitChoice = Double(input) else {
+            printError()
+            continue
+        }
+
+        if exitChoice == 1 {
+            calculatorIsTrue = false
+
+            return
+        } else if exitChoice == 2 {
+            continue
+        } else {
+            printError()
+            continue
+        }
+
+        print("Choose action:")
+        print("1. Amount")
+        print("2. Subtraction")
+        print("3. Multiplication")
+        print("4. Division")
+
+        guard let input2 = readLine(),
+        let choice = Double(input2) else {
+            printError()
+            continue
+        }
+
+        print("Enter first number and second number:")
+        let calculator = Calculator(firstNumber: Double(readLine()!), secondNumber: Double(readLine()!))
+
+        switch choice {
+            case 1:
+            print(calculator.sum)
+            case 2:
+            print(calculator.sub)
+            case 3:
+            print(calculator.mul)
+            case 4:
+            print(calculator.div)
+
+            default:
+            printError()
+        }
+    }
 }
 
-func notes() {
+func notes() { 
     print("Notes opened")
 
-    return
+    var notesIsTrue = true
+    var addNotes: [String] = []
+
+    while notesIsTrue {
+        print("Do you want to exit?")
+        print("1. Yes")
+        print("2. No")
+
+        guard let input = readLine(),
+        let exitChoice = Double(input) else {
+            printError()
+            continue
+        }
+
+        if exitChoice == 1 {
+            calculatorIsTrue = false
+
+            return
+        } else if exitChoice == 2 {
+            continue
+        } else {
+            printError()
+            continue
+        }
+
+        guard let input2 = readLine(), 
+        var newNotes = String(input2) else {
+        printError()
+        continue
+        }
+
+        addNotes.append(newNotes)
+    }
 }
 
 func passwordGen() {
@@ -139,36 +237,55 @@ func passwordGen() {
 
     var passwordIsTrue = true
 
-    print("Choose the password length:")
-    print("1. 4 characters")
-    print("2. 5 characters")
-    print("3. 6 characters")
-    print("4. 7 characters")
-    print("5. 8 characters")
-    print("6. Back to the main menu")
-
     while passwordIsTrue {
-        guard let index = Int(readLine()!) else {
+        print("Do you want to exit?")
+        print("1. Yes")
+        print("2. No")
+
+        guard let input = readLine(),
+        let exitChoice = Double(input) else {
+            printError()
             continue
         }
 
-        var randomNumber: Int? = nil
+        if exitChoice == 1 {
+            calculatorIsTrue = false
+
+            return
+        } else if exitChoice == 2 {
+            continue
+        } else {
+            printError()
+            continue
+        }
+
+        print("Choose the password length:")
+        print("1. 4 characters")
+        print("2. 5 characters")
+        print("3. 6 characters")
+        print("4. 7 characters")
+        print("5. 8 characters")
+
+        guard let input2 = readLine(), 
+        let index = Int(input2) else {
+            continue
+        }
 
         switch index {
             case 1:
-            randomNumber = Int.random(in: 1000...9999)
+            let randomNumber = Int.random(in: 1000...9999)
             print(randomNumber)
             case 2:
-            randomNumber = Int.random(in: 10000...99999)
+            let randomNumber = Int.random(in: 10000...99999)
             print(randomNumber)
             case 3:
-            randomNumber = Int.random(in: 100000...999999)
+            let randomNumber = Int.random(in: 100000...999999)
             print(randomNumber)
             case 4:
-            randomNumber = Int.random(in: 1000000...9999999)
+            let randomNumber = Int.random(in: 1000000...9999999)
             print(randomNumber)
             case 5:
-            randomNumber = Int.random(in: 10000000...99999999)
+            let randomNumber = Int.random(in: 10000000...99999999)
             print(randomNumber)
             case 6:
             passwordIsTrue = false
@@ -185,60 +302,118 @@ func passwordGen() {
 let resultApp = showApp()
 
 //MARK: main menu games
-func showGames() -> Int {
+func showGames() -> Int { 
     print("Games")
     print("1. Guess The Number")
     print("2. Dice")
     print("3. Rock Paper Scissors")
     print("4. Back")
 
-    if let choice = Int(readLine()!) {
-        while choice == 4 {
-            return choice
-        }
+    guard let input = readLine(),
+    let choice = Int(input) else {
+        printError()
+        return 0
     }
 
-    return 0
+    return choice
 }
 
 var games = ["Guess The Number", "Dice", "Rock Paper Scissors"]
 
-func guessTheNum() {
+func guessTheNum() { 
     print("Guess The Number opened")
-    print("All the time you guess the number in the range from 1 to 10")
-    print("To exit type 20")
+    print("Choose level:")
+    print("1. Easy (from 1 to 10)")
+    print("2. Hard (from 1 to 20)")
 
-    var wins = 0
+    var easyWins = 0
+    var hardWins = 0
 
     var guessTheNumIsTrue = true
 
     while guessTheNumIsTrue {
-        print("Wins: \(wins)")
+        print("Do you want to exit?")
+        print("1. Yes")
+        print("2. No")
 
-        let randomNumber = Int.random(in: 1...10)
-
-        print("The number was guessed. Choose your number:")
-        guard let userNumber = Int(readLine()!) else {
+        guard let input = readLine(),
+        let exitChoice = Double(input) else {
             printError()
             continue
         }
 
-        if userNumber >= 1 && userNumber <= 10 {
-            if userNumber == randomNumber {
-                print("You have guessed the number!")
-
-                wins += 1
-
-                print("Wins: \(wins)")
-            } else {
-                print("Oops! Try again")
-            }
-        } else if (userNumber < 1 && userNumber > 10) && userNumber != 20 {
-            printError()
-        } else if userNumber == 20 {
-            guessTheNumIsTrue = false
+        if exitChoice == 1 {
+            calculatorIsTrue = false
 
             return
+        } else if exitChoice == 2 {
+            continue
+        } else {
+            printError()
+            continue
+        }
+
+        print("Wins: \(wins)")
+
+        guard let input2 = readLine(), 
+        let level = Int(input2) else {
+            printError()
+            continue
+        }
+        
+        switch level {
+            case 1:
+            let randomNumber = Int.random(in: 1...10)
+
+            print("The number was guessed. Choose your number:")
+            guard let input3 = readLine(), //0.0.5
+            let userNumber = Int(input3) else {
+                printError()
+                continue
+            }
+
+            if userNumber >= 1 && userNumber <= 10 {
+                if userNumber == randomNumber {
+                    print("You have guessed the number!")
+
+                    easyWins += 1
+
+                    print("Easy wins: \(easyWins)")
+                } else {
+                print("Oops! Try again")
+                }
+            } else {
+                printError()
+                continue
+            
+            case 2:
+            let randomNumber = Int.random(in: 1...20)
+
+            print("The number was guessed. Choose your number:")
+            guard let input3 = readLine(), //0.0.5
+            let userNumber = Int(input3) else {
+                printError()
+                continue
+            }
+
+            if userNumber >= 1 && userNumber <= 20 {
+                if userNumber == randomNumber {
+                    print("You have guessed the number!")
+
+                    hardWins += 1
+
+                    print("Hard wins: \(hardWins)")
+                } else {
+                print("Oops! Try again")
+                }
+            } else {
+                printError()
+                continue
+
+            default:
+            printError()
+            }
+            }
         }
     }
 }
@@ -255,7 +430,8 @@ func dice() {
        print("3. D20 (1-20)")
        print("4. Exit")
 
-        guard let numberType = Int(readLine()!) else {
+        guard let input = readLine(), 
+        let numberType = Int(input) else {
            printError()
            continue
         }
@@ -302,7 +478,8 @@ func rockPaperScissors() {
 
         let aiItem = Int.random(in: 1...3)
 
-        guard let itemNumber = Int(readLine()!) else {
+        guard let input = readLine(), 
+        let itemNumber = Int(input) else {
             printError()
             continue
         }
@@ -348,25 +525,26 @@ func rockPaperScissors() {
 let resultGames = showGames()
 
 //MARK: main menu settings
-func showSettings() -> Int {
+func showSettings() -> Int { 
     print("Settings")
     print("1. Change Username")
     print("2. Change Theme")
     print("3. Reset Data")
     print("4. Back")
 
-    if let choice = Int(readLine()!) {
-        while choice == 4 {
-            return choice
-        }
+    guard let input = readLine(),
+    let choice = Int(input) else {
+        printError()
+        return 0
     }
 
-    return 0
+    return choice
 }
 
-func resetDataButton() {
+func resetDataButton() { 
     print("Are you sure?")
-    print("1. Yes / 2. No")
+    print("1. Yes")
+    print("2. No")
 
     let resetDataArray = [true, false]
     
@@ -376,19 +554,20 @@ func resetDataButton() {
         print("The data was reset")
     } else if resetDataArray[index - 1] = false {
         print("You have moved to the main menu")
-
-        return
     } else {
         printError()
     }
+
+    return
 }
 
 let resultSettings = showSettings()
 
 //MARK: main menu shutdown button
-func activateShutdownButton() {
+func activateShutdownButton() { 
     print("Are you sure?")
-    print("1. Yes / 2. No")
+    print("1. Yes")
+    print("2. No")
 
     let shutdownArray = [true, false]
     
@@ -404,6 +583,8 @@ func activateShutdownButton() {
         return
     } else {
         printError()
+
+        return
     }
 }
 
