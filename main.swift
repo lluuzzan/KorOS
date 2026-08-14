@@ -4,7 +4,7 @@ var isRunning = true
 
 //MARK: openOS structure
 struct OpenOS {
-    static let version = "0.0.5"
+    static let version = "0.0.6"
     static let developer = "Vyacheslav Luzan"
 
     static var systemInfo: String { 
@@ -24,17 +24,17 @@ OpenOS.systemInfo
 
 print("Please, enter your Name:")
 
-//MARK: user structure
-struct User {
+//MARK: user class
+class User { 
     var name: String
     var theme: Int
 
     init(name: String) {
         self.name = name
-        self.theme = 0
+        self.theme = theme
     }
 
-    mutating func changeName() -> String {
+    func changeName() -> String {
         print("Enter new name:")
         self.name = readLine()!
 
@@ -43,7 +43,7 @@ struct User {
         return name
     }
 
-    static func changeTheme() {
+    func changeTheme() {
         print("Themes")
         print("1. Default")
         print("2. Fresh")
@@ -53,20 +53,89 @@ struct User {
         var themes = ["Default", "Fresh", "Racing", "Quiet"]
 
         print("Enter new index:")
-        User.theme = readLine()!
 
-        print("Theme was changed on: \(themes[User.theme - 1])")
+        guard let input = readLine(),
+        self.theme = Int(input) else {
+            printError()
+            continue
+        }
+
+        print("Theme was changed on: \(themes[theme - 1])")
 
         return
     }
 }
 
-let userName = String(readLine()!)
-let themeDefault = "Default"
-var user = User(name: userName)
+class Admin: User {
+    let accessLevel: String
 
-print("User: \(userName)")
-print("Theme: \(themeDefault)")
+    init(accessLevel: String, name: String) {
+        self.accessLevel = accessLevel
+
+        super.init(name: name) 
+    }
+
+    override func changeName() -> String {
+        super.changeName()
+
+        print("Admin name was changed")
+
+        return name
+    }
+
+    override func changeTheme() {
+        super.changeTheme()
+
+        print("Admin theme was changed")
+
+        return
+    }
+}
+
+class Guest: User {
+    let accessLevel: String
+
+    init(accessLevel: String, name: String) {
+        self.accessLevel = accessLevel 
+
+        super.init(name: name)
+    }
+
+    override func changeTheme() {
+        super.changeTheme()
+
+        print("Guest theme was changed")
+
+        return 
+    }
+}
+
+let userName = String(readLine()!)
+var password: Int? = nil
+var admin = Admin(name: "Vyacheslav Luzan", theme: "Default", accessLevel: "Administrator")
+var guest = Guest(name: "Guest", theme: "Default", accessLevel: "Guest")
+
+if userName == "Vyacheslav Luzan" {
+    password = 8452970
+
+    print("Please, enter password:")
+
+    guard let input = readLine(),
+    let passwordEnter = Int(input) else {
+        printError()
+        continue
+    }
+
+    if password == 8452970 {
+        print("User: \(admin.name) - \(admin.accessLevel)")
+        print("Theme: \(admin.theme)")
+
+        continue
+    }
+} else {
+    print("User: \(guest.name) - \(guest.accessLevel)")
+    print("Theme: \(guest.theme)")
+}
 
 print("Login completed successfully")
 
@@ -190,9 +259,9 @@ func calculator() {
 
             default:
             printError()
-        }
-    }
-}
+        } 
+    } 
+} 
 
 func notes() { 
     print("Notes opened")
@@ -353,7 +422,7 @@ func guessTheNum() {
             continue
         }
 
-        print("Wins: \(wins)")
+        print("Wins: \(easyWins + hardWins)")
 
         guard let input2 = readLine(), 
         let level = Int(input2) else {
@@ -366,7 +435,7 @@ func guessTheNum() {
             let randomNumber = Int.random(in: 1...10)
 
             print("The number was guessed. Choose your number:")
-            guard let input3 = readLine(), //0.0.5
+            guard let input3 = readLine(), 
             let userNumber = Int(input3) else {
                 printError()
                 continue
@@ -380,17 +449,17 @@ func guessTheNum() {
 
                     print("Easy wins: \(easyWins)")
                 } else {
-                print("Oops! Try again")
+                    print("Oops! Try again")
                 }
             } else {
                 printError()
                 continue
-            
+            }
             case 2:
             let randomNumber = Int.random(in: 1...20)
 
             print("The number was guessed. Choose your number:")
-            guard let input3 = readLine(), //0.0.5
+            guard let input3 = readLine(), 
             let userNumber = Int(input3) else {
                 printError()
                 continue
@@ -404,16 +473,15 @@ func guessTheNum() {
 
                     print("Hard wins: \(hardWins)")
                 } else {
-                print("Oops! Try again")
+                    print("Oops! Try again")
                 }
             } else {
                 printError()
                 continue
+            }
 
             default:
             printError()
-            }
-            }
         }
     }
 }
@@ -491,33 +559,38 @@ func rockPaperScissors() {
         let userNum = itemNumber
 
         let choice = (aiNum, userNum)
-        
-        if choice == (1, 2) {
+
+        switch choice { 
+            case (1, 2):
             print("You win!")
 
             wins += 1
-        } else if choice == (1, 3) {
+            case (1, 3):
             print("You lost...")
-        } else if choice == (2, 1) {
+            case (2, 1):
             print("You lost...")
-        } else if choice == (2, 3) {
+            case (2, 3):
             print("You win!")
 
             wins += 1
-        } else if choice == (3, 1) {
+            case (3, 1):
             print("You win!")
 
             wins += 1
-        } else if choice == (3, 2) {
+            case (3, 2):
             print("You lost...")
-        } else if aiNum == userNum {
-            print("Draw")
-        } else if userNum == 4 {
-            rockPaperIsTrue = false
+            
+            default:
+            if aiNum = userNum {
+                print("Draw")
+            } else if userNum == 4 {
+                rockPaperScissors = false
 
-            return
-        } else {
-            printError()
+                return
+            } else {
+                printError()
+                continue
+            }
         }
     }
 }
@@ -629,9 +702,21 @@ while isRunning {
 
         switch resultSettings {
             case 1:
-            user.changeName()
+            if userName == "Vyacheslav Luzan" {
+                admin.changeName()
+                continue
+            } else {
+                guest.changeName()
+                continue
+            }
             case 2:
-            User.changeTheme()
+            if userName == "Vyacheslav Luzan" {
+                admin.changeTheme()
+                continue
+            } else {
+                guest.changeTheme()
+                continue
+            }
             case 3: 
             resetDataButton()
         
