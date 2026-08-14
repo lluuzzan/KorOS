@@ -13,7 +13,7 @@ different programming concepts.
 
 ## Current Version
 
-**0.0.5**
+**0.0.6**
 
 This version mainly focuses on new features, code restructuring, bug fixes
 and improvements to the existing system.
