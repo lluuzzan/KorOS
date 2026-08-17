@@ -71,3 +71,7 @@ Some things I want to add or improve:
 Built as a personal project while learning Swift.
 
 > openOS — learning Swift by building something of my own.
+
+## Current condition
+
+The development of the project is suspended for personal reasons.
